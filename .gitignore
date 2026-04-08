@@ -1,0 +1,22 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Env/config sensitive
+.env
+.env.*
+!.env.example
+
+# Build/archives/backups
+*.zip
+*.rar
+*.7z
+
+# Node
+node_modules/
+
+# Runtime uploads (keep default avatar)
+uploads/
+!uploads/avatars/default.png

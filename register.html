@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Criar Conta</title>
+  <link rel="stylesheet" href="style.css" />
+    <style>
+    h2 {
+      text-align: center;
+      margin-bottom: 20px; /* espaço embaixo, opcional */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="logo">
+        <img src="logo.gif" alt="Logo" class="logo"/>
+      </div>
+      <h2>Criar Conta ➕</h2>
+
+      <!-- Exibe mensagem de erro se existir
+      <?php
+      session_start();
+      if (isset($_SESSION['erro_registro'])) {
+          echo '<div class="mensagem">' . htmlspecialchars($_SESSION['erro_registro']) . '</div>';
+          unset($_SESSION['erro_registro']);
+      }
+      ?> -->
+
+      <form method="POST" action="register.php">
+        <input type="hidden" id="csrfField" name="_csrf" value="" />
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="seu@email.com"
+          required
+          autofocus
+        />
+        <label for="password">Senha</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="••••••••"
+          required
+        />
+        <button type="submit">Registrar</button>
+      </form>
+
+      <p>
+        Já tem uma conta?
+        <a href="login.html">Entrar</a>
+      </p>
+    </div>
+  </div>
+  <script>
+    async function loadCsrf() {
+      const response = await fetch("csrf_token.php");
+      const data = await response.json();
+      document.getElementById("csrfField").value = data.token;
+    }
+    loadCsrf();
+  </script>
+</body>
+</html>

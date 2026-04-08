@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tela de Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Estilo do pop-out de mensagem */
+    #mensagem {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #f87171;
+      color: white;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(248, 113, 113, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      max-width: 300px;
+      z-index: 1000;
+    }
+    #mensagem.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px; /* espaço embaixo, opcional */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="logo">
+        <img src="logo.gif" alt="Logo" class="logo"/>
+      </div>
+      <h2>Bem-vindo de volta 👋</h2>
+
+      <!-- MENSAGEM DE ERRO -->
+      <div id="mensagem"></div>
+
+      <form id="formLogin">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="seu@email.com" />
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="senha" required placeholder="••••••••" />
+        <div class="options">
+          <label><input type="checkbox" /> Lembrar de mim</label>
+          <a href="esqueci-senha.php">Esqueceu a senha?</a>
+        </div>
+        <button type="submit">Entrar</button>
+      </form>
+
+      <!-- <div class="divider"><span>ou continue com</span></div>
+      <div class="social-buttons">
+        <button class="google">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" />
+          Entrar com Google
+        </button>
+        <button class="github">
+          <img src="https://www.svgrepo.com/show/512317/github-142.svg" alt="GitHub" />
+          Entrar com GitHub
+        </button>
+      </div> -->
+      <p class="register">Não tem uma conta? <a href="register.html">Criar agora</a></p>
+    </div>
+  </div>
+
+  <script>
+
+    const mensagem = document.getElementById("mensagem");
+
+    async function getCsrfToken() {
+      const response = await fetch("csrf_token.php");
+      const data = await response.json();
+      return data.token;
+    }
+
+    document.getElementById("formLogin").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("password").value;
+
+      const formData = new FormData();
+      formData.append("email", email);
+      formData.append("senha", senha);
+      formData.append("_csrf", await getCsrfToken());
+
+      const response = await fetch("login.php", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (result.status === "ok") {
+        window.location.href = "dashboard.php";
+      } else {
+        mensagem.textContent = result.mensagem;
+        mensagem.classList.add("show");
+
+        // Remove a mensagem após 3 segundos
+        setTimeout(() => {
+          mensagem.classList.remove("show");
+          mensagem.textContent = "";
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>

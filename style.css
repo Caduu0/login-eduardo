@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #e0e7ff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 1.5rem auto; /* Centraliza e espaça abaixo */
+  width: 90px;               /* Tamanho ideal para desktop */
+  max-width: 80vw;            /* Responsivo para telas pequenas */
+  height: auto;               /* Mantém proporção */
+  border-radius: 12px;        /* Borda arredondada para suavizar */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25); /* Sombra leve para destaque */
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);     /* Pequena animação ao passar mouse */
+}
+
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  background-color: #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  padding: 2.5rem 3rem;
+  box-sizing: border-box;
+}
+
+/* Header comum */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-weight: 700;
+  font-size: 2.8rem;
+  color: #f87171;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: 1px;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Mensagem temporária */
+.mensagem {
+  background-color: #f87171;
+  color: white;
+  padding: 0.9rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(248, 113, 113, 0.5);
+  animation: fadeout 5s forwards;
+}
+
+@keyframes fadeout {
+  0% {opacity: 1;}
+  80% {opacity: 1;}
+  100% {opacity: 0; display:none;}
+}
+
+/* Formulários (login, registro) */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: none;
+  background-color: #334155;
+  color: #e0e7ff;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+  outline: none;
+  background-color: #475569;
+}
+
+button {
+  margin-top: 1.8rem;
+  padding: 12px;
+  background-color: #f87171;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 15px rgba(248, 113, 113, 0.7);
+}
+
+button:hover {
+  background-color: #dc2626;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.9);
+}
+
+/* Links */
+a {
+  color: #f87171;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Divisor em login */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 2rem 0;
+  color: #94a3b8;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #334155;
+}
+
+.divider:not(:empty)::before {
+  margin-right: 0.75em;
+}
+
+.divider:not(:empty)::after {
+  margin-left: 0.75em;
+}
+
+/* Botões sociais */
+.social-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.social-buttons button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  padding: 8px 0;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.social-buttons button.google {
+  background-color: white;
+  color: #444;
+}
+
+.social-buttons button.google:hover {
+  background-color: #f5f5f5;
+}
+
+.social-buttons button.github {
+  background-color: #181717;
+  color: white;
+}
+
+.social-buttons button.github:hover {
+  background-color: #333;
+}
+
+.social-buttons img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Opções (checkbox + link) */
+.options {
+  margin-top: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.options label {
+  font-weight: 400;
+}
+
+.options a {
+  font-weight: 600;
+}
+
+/* Tabela para admin e dashboard */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 14px;
+}
+
+thead tr {
+  background-color: transparent;
+}
+
+th {
+  text-align: left;
+  padding-bottom: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  border-bottom: 2px solid #334155;
+}
+
+tbody tr {
+  background: linear-gradient(90deg, #334155 0%, #3b4252 100%);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  border-radius: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+tbody tr:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(248, 113, 113, 0.5);
+}
+
+td {
+  padding: 15px 20px;
+  vertical-align: middle;
+  color: #e0e7ff;
+}
+
+td:first-child {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+td.role {
+  text-transform: capitalize;
+  font-weight: 600;
+  width: 120px;
+}
+
+.role.master {
+  font-weight: 900;
+  color: #fbbf24;
+  text-shadow: 0 0 8px #fbbf24;
+}
+
+/* Botões da tabela para admin */
+.actions {
+  white-space: nowrap;
+}
+
+form.inline-form {
+  display: inline-block;
+  margin: 0 6px;
+}
+
+button.promover-btn {
+  background-color: #6366f1;
+  color: white;
+}
+
+button.promover-btn:hover {
+  background-color: #4f46e5;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.6);
+}
+
+button.remover-btn {
+  background-color: #fbbf24;
+  color: #1e293b;
+}
+
+button.remover-btn:hover {
+  background-color: #f59e0b;
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.6);
+}
+
+button.excluir-btn {
+  background-color: #ef4444;
+  color: white;
+}
+
+button.excluir-btn:hover {
+  background-color: #dc2626;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.7);
+}
+
+/* Botão voltar */
+.button-main {
+  margin-top: 2rem;
+  width: 300px;
+  padding: 15px 0;
+  border-radius: 15px;
+  background-color: #6366f1;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.7);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.button-main:hover {
+  background-color: #4f46e5;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.9);
+}
+
+/* Botão logout */
+.logout-btn {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 160px;
+  background-color: #ef4444;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.7);
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.9);
+}
+
+/* Responsividade básica */
+@media (max-width: 600px) {
+  .container {
+    padding: 2rem 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  table,
+  th,
+  td {
+    font-size: 0.9rem;
+  }
+
+  button,
+  .logout-btn {
+    font-size: 1rem;
+    padding: 10px;
+  }
+}
